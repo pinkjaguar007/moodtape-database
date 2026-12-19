@@ -14,7 +14,7 @@ CREATE TABLE playlists (
   date_creation DATE NOT NULL DEFAULT (CURRENT_DATE)
 );
 
--- chaque morceau appartient a une seule playlist
+-- Table enfant : chaque morceau appartient a une seule playlist
 CREATE TABLE morceaux (
   id INT AUTO_INCREMENT PRIMARY KEY,
   titre VARCHAR(150) NOT NULL,
@@ -22,8 +22,8 @@ CREATE TABLE morceaux (
   genre VARCHAR(50) NOT NULL,
   duree_secondes INT NOT NULL CHECK (duree_secondes > 0),
   annee_sortie YEAR,
-  nb_ecoutes INT NOT NULL DEFAULT 0 CHECK (nb_ecoutes >= 0),
+  nb_ecoutes INT NOT NULL DEFAULT 0 CHECK (nb_ecoutes >= 0),  
   date_ajout DATE NOT NULL DEFAULT (CURRENT_DATE),
   playlist_id INT NOT NULL,
-  FOREIGN KEY (playlist_id) REFERENCES playlists(id) ON DELETE CASCADE
+  FOREIGN KEY (playlist_id) REFERENCES playlists(id) ON DELETE CASCADE 
 );
